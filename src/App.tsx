@@ -1,13 +1,12 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Message, UserProfile } from './types';
-import { BabyChatbot } from './utils/chatbotLogic';
+import { BabyChatbot } from './services/chat';
 import { ChatHeader } from './components/ChatHeader';
 import { ChatMessage } from './components/ChatMessage';
 import { ChatInput } from './components/ChatInput';
 import { QuickReplies } from './components/QuickReplies';
 import { TypingIndicator } from './components/TypingIndicator';
-import { detectLanguage, translateText } from './utils/languageDetector';
-import { analyzeSentiment } from './utils/sentimentAnalysis';
+import { describeMessage } from './services/chat';
 
 function App() {
   const [messages, setMessages] = useState<Message[]>([]);
@@ -63,8 +62,7 @@ How can I help you today? Try asking me anything or use the quick actions below!
       sender: 'user',
       timestamp: new Date(),
       type: 'text',
-      language: detectLanguage(messageText),
-      sentiment: analyzeSentiment(messageText)
+      ...describeMessage(messageText)
     };
 
     setMessages(prev => [...prev, userMessage]);
