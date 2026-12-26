@@ -30,10 +30,10 @@ export const ChatHeader: React.FC<ChatHeaderProps> = ({ isOnline, messageCount }
         
         <div className="flex items-center space-x-2">
           <div className="hidden sm:flex items-center space-x-1 bg-white bg-opacity-20 rounded-full px-3 py-1">
-            <Heart className="w-4 h-4 text-red-300" title="Emotional Intelligence" />
-            <Brain className="w-4 h-4 text-blue-300" title="Smart AI" />
-            <Globe className="w-4 h-4 text-green-300" title="Multilingual" />
-            <Zap className="w-4 h-4 text-yellow-300" title="Fast Response" />
+            <span title="Emotional Intelligence"><Heart className="w-4 h-4 text-red-300" role="img" aria-label="Emotional Intelligence" /></span>
+            <span title="Smart AI"><Brain className="w-4 h-4 text-blue-300" role="img" aria-label="Smart AI" /></span>
+            <span title="Multilingual"><Globe className="w-4 h-4 text-green-300" role="img" aria-label="Multilingual" /></span>
+            <span title="Fast Response"><Zap className="w-4 h-4 text-yellow-300" role="img" aria-label="Fast Response" /></span>
           </div>
           
           <button className="p-2 hover:bg-white hover:bg-opacity-20 rounded-full transition-colors">

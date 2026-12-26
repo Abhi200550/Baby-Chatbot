@@ -25,7 +25,7 @@ export const analyzeSentiment = (text: string): 'positive' | 'negative' | 'neutr
   return 'neutral';
 };
 
-export const getEmpatheticResponse = (sentiment: string, userMessage: string): string => {
+export const getEmpatheticResponse = (sentiment: string, _userMessage: string): string => {
   const responses = {
     positive: [
       "That's wonderful to hear! I'm so happy for you! 😊",

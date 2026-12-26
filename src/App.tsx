@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Message, UserProfile } from './types';
 import { BabyChatbot } from './services/chat';
 import { ChatHeader } from './components/ChatHeader';

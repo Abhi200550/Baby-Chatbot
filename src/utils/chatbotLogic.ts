@@ -1,4 +1,4 @@
-import { Message, UserProfile } from '../types';
+import type { UserProfile } from '../types';
 import { analyzeSentiment, getEmpatheticResponse } from './sentimentAnalysis';
 import { detectLanguage, translateText } from './languageDetector';
 
@@ -32,7 +32,7 @@ export class BabyChatbot {
     return response;
   }
 
-  private async generateResponse(message: string, sentiment: string, language: string): Promise<string> {
+  private async generateResponse(message: string, sentiment: string, _language: string): Promise<string> {
     const lowerMessage = message.toLowerCase();
 
     // Greeting responses
@@ -99,7 +99,7 @@ export class BabyChatbot {
     return greetingList[Math.floor(Math.random() * greetingList.length)];
   }
 
-  private handleTaskAutomation(message: string): string {
+  private handleTaskAutomation(_message: string): string {
     return `I'd love to help you with task automation! While I'm demonstrating my capabilities here, in a full implementation I would integrate with:
 
 📅 **Calendar APIs** - Schedule meetings and events
@@ -111,7 +111,7 @@ export class BabyChatbot {
 For now, I can help you plan and organize your thoughts. What task would you like to work on together?`;
   }
 
-  private handleLearningMode(message: string): string {
+  private handleLearningMode(_message: string): string {
     return `🎓 **Learning Mode Activated!**
 
 I'm designed to be your personal tutor! I can help you learn by:
@@ -132,7 +132,7 @@ What subject would you like to explore? I can teach:
 Just tell me what you'd like to learn about!`;
   }
 
-  private handleFunMode(message: string): string {
+  private handleFunMode(_message: string): string {
     const funResponses = [
       `🎮 **Fun Mode Activated!** 
 
@@ -169,7 +169,7 @@ Would you like me to:
     return funResponses[Math.floor(Math.random() * funResponses.length)];
   }
 
-  private generateContextualResponse(message: string, sentiment: string): string {
+  private generateContextualResponse(_message: string, _sentiment: string): string {
     const contextualResponses = [
       `That's interesting! Based on our conversation, I can sense you're curious about various topics. As Baby, Abhi's AI creation, I'm designed to adapt to your interests and provide meaningful responses. What aspect would you like to dive deeper into?`,
       
